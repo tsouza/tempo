@@ -76,6 +76,23 @@ const (
 	metricsAggregateHistogramOverTime
 )
 
+// Exported aliases for MetricsAggregateOp constants.
+//
+// These let external consumers (e.g. github.com/tsouza/cerberus) match on
+// a typed constant rather than relying on the unexported iota order or
+// the String() representation. The underlying constants remain unexported
+// to keep the patch minimally invasive to upstream internals.
+const (
+	MetricsAggregateRate              = metricsAggregateRate
+	MetricsAggregateCountOverTime     = metricsAggregateCountOverTime
+	MetricsAggregateMinOverTime       = metricsAggregateMinOverTime
+	MetricsAggregateMaxOverTime       = metricsAggregateMaxOverTime
+	MetricsAggregateAvgOverTime       = metricsAggregateAvgOverTime
+	MetricsAggregateSumOverTime       = metricsAggregateSumOverTime
+	MetricsAggregateQuantileOverTime  = metricsAggregateQuantileOverTime
+	MetricsAggregateHistogramOverTime = metricsAggregateHistogramOverTime
+)
+
 func (a MetricsAggregateOp) String() string {
 	switch a {
 	case metricsAggregateRate:
