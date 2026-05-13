@@ -353,6 +353,13 @@ func (a Aggregate) InnerExpr() FieldExpression {
 	return a.e
 }
 
+// Op returns the AggregateOp (count / sum / avg / min / max) of this
+// aggregate. Added for github.com/tsouza/cerberus, which previously read
+// this field via reflect.Value.FieldByName and a hard-coded iota table.
+func (a Aggregate) Op() AggregateOp {
+	return a.op
+}
+
 // nolint: revive
 func (Aggregate) __scalarExpression() {}
 
