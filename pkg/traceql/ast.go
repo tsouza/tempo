@@ -346,6 +346,13 @@ func newAggregate(agg AggregateOp, e FieldExpression) Aggregate {
 	}
 }
 
+// InnerExpr returns the inner FieldExpression of the aggregate (the argument
+// to sum/avg/min/max(...)). Added for github.com/tsouza/cerberus, which
+// previously had to round-trip through unsafe.Pointer to read this field.
+func (a Aggregate) InnerExpr() FieldExpression {
+	return a.e
+}
+
 // nolint: revive
 func (Aggregate) __scalarExpression() {}
 
