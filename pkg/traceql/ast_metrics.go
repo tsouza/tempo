@@ -71,6 +71,16 @@ func (a *MetricsAggregate) Op() MetricsAggregateOp {
 	return a.op
 }
 
+// Attribute returns the operand of *_over_time(attr) and
+// quantile_over_time(attr, ...). Added for github.com/tsouza/cerberus.
+//
+// For aggregations that take no attribute (rate, count_over_time) the
+// returned value is the zero-value Attribute{}, which matches the
+// sentinel used by extractConditions().
+func (a *MetricsAggregate) Attribute() Attribute {
+	return a.attr
+}
+
 func (a *MetricsAggregate) extractConditions(request *FetchSpansRequest) {
 	// For metrics aggregators based on a span attribute we have to include it
 	includeAttribute := a.attr != (Attribute{}) && !request.HasAttribute(a.attr)
