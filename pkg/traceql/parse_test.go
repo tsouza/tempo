@@ -1717,7 +1717,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpTopK, 10)},
+					elements:   []SecondStageElement{newTopKBottomK(OpTopK, 10)},
 					separators: []string{" | "},
 				},
 			),
@@ -1732,7 +1732,7 @@ func TestMetricsSecondStage(t *testing.T) {
 					NewScopedAttribute(AttributeScopeSpan, false, "http.status_code"),
 				}),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpTopK, 10)},
+					elements:   []SecondStageElement{newTopKBottomK(OpTopK, 10)},
 					separators: []string{" | "},
 				},
 			),
@@ -1744,7 +1744,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpTopK, 10)},
+					elements:   []SecondStageElement{newTopKBottomK(OpTopK, 10)},
 					separators: []string{" | "},
 				},
 			).withHints(newHints([]*Hint{
@@ -1758,7 +1758,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpBottomK, 10)},
+					elements:   []SecondStageElement{newTopKBottomK(OpBottomK, 10)},
 					separators: []string{" | "},
 				},
 			),
@@ -1773,7 +1773,7 @@ func TestMetricsSecondStage(t *testing.T) {
 					NewScopedAttribute(AttributeScopeSpan, false, "http.status_code"),
 				}),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpBottomK, 10)},
+					elements:   []SecondStageElement{newTopKBottomK(OpBottomK, 10)},
 					separators: []string{" | "},
 				},
 			),
@@ -1785,7 +1785,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpBottomK, 10)},
+					elements:   []SecondStageElement{newTopKBottomK(OpBottomK, 10)},
 					separators: []string{" | "},
 				},
 			).withHints(newHints([]*Hint{
@@ -1800,7 +1800,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpTopK, 5), newMetricsFilter(OpGreater, 10)},
+					elements:   []SecondStageElement{newTopKBottomK(OpTopK, 5), newMetricsFilter(OpGreater, 10)},
 					separators: []string{" | ", " "},
 				},
 			),
@@ -1814,7 +1814,7 @@ func TestMetricsSecondStage(t *testing.T) {
 					NewIntrinsic(IntrinsicName),
 				}),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpBottomK, 3), newMetricsFilter(OpGreaterEqual, 5.5)},
+					elements:   []SecondStageElement{newTopKBottomK(OpBottomK, 3), newMetricsFilter(OpGreaterEqual, 5.5)},
 					separators: []string{" | ", " "},
 				},
 			),
@@ -1826,7 +1826,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateCountOverTime, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpTopK, 10), newMetricsFilter(OpNotEqual, 0)},
+					elements:   []SecondStageElement{newTopKBottomK(OpTopK, 10), newMetricsFilter(OpNotEqual, 0)},
 					separators: []string{" | ", " "},
 				},
 			),
@@ -1838,7 +1838,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateCountOverTime, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpTopK, 10), newMetricsFilter(OpNotEqual, 0)},
+					elements:   []SecondStageElement{newTopKBottomK(OpTopK, 10), newMetricsFilter(OpNotEqual, 0)},
 					separators: []string{" | ", " "},
 				},
 			).withHints(newHints([]*Hint{
@@ -1853,7 +1853,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpGreater, 10), newTopKBottomK(OpTopK, 5)},
+					elements:   []SecondStageElement{newMetricsFilter(OpGreater, 10), newTopKBottomK(OpTopK, 5)},
 					separators: []string{" ", " | "},
 				},
 			),
@@ -1867,7 +1867,7 @@ func TestMetricsSecondStage(t *testing.T) {
 					NewIntrinsic(IntrinsicName),
 				}),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpGreaterEqual, 5.5), newTopKBottomK(OpBottomK, 3)},
+					elements:   []SecondStageElement{newMetricsFilter(OpGreaterEqual, 5.5), newTopKBottomK(OpBottomK, 3)},
 					separators: []string{" ", " | "},
 				},
 			),
@@ -1879,7 +1879,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateCountOverTime, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpNotEqual, 0), newTopKBottomK(OpTopK, 10)},
+					elements:   []SecondStageElement{newMetricsFilter(OpNotEqual, 0), newTopKBottomK(OpTopK, 10)},
 					separators: []string{" ", " | "},
 				},
 			),
@@ -1891,7 +1891,7 @@ func TestMetricsSecondStage(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateCountOverTime, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newTopKBottomK(OpTopK, 1), newMetricsFilter(OpNotEqual, 0), newTopKBottomK(OpTopK, 10)},
+					elements:   []SecondStageElement{newTopKBottomK(OpTopK, 1), newMetricsFilter(OpNotEqual, 0), newTopKBottomK(OpTopK, 10)},
 					separators: []string{" | ", " ", " | "},
 				},
 			),
@@ -2017,7 +2017,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpGreater, 10)},
+					elements:   []SecondStageElement{newMetricsFilter(OpGreater, 10)},
 					separators: []string{" "},
 				},
 			),
@@ -2031,7 +2031,7 @@ func TestMetricsFilter(t *testing.T) {
 					NewIntrinsic(IntrinsicName),
 				}),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpGreaterEqual, 5.5)},
+					elements:   []SecondStageElement{newMetricsFilter(OpGreaterEqual, 5.5)},
 					separators: []string{" "},
 				},
 			),
@@ -2043,7 +2043,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpGreater, 10)},
+					elements:   []SecondStageElement{newMetricsFilter(OpGreater, 10)},
 					separators: []string{" "},
 				},
 			),
@@ -2055,7 +2055,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateCountOverTime, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpLess, 100)},
+					elements:   []SecondStageElement{newMetricsFilter(OpLess, 100)},
 					separators: []string{" "},
 				},
 			),
@@ -2067,7 +2067,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpLessEqual, 0.5)},
+					elements:   []SecondStageElement{newMetricsFilter(OpLessEqual, 0.5)},
 					separators: []string{" "},
 				},
 			),
@@ -2079,7 +2079,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpEqual, 42)},
+					elements:   []SecondStageElement{newMetricsFilter(OpEqual, 42)},
 					separators: []string{" "},
 				},
 			),
@@ -2091,7 +2091,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpNotEqual, 0)},
+					elements:   []SecondStageElement{newMetricsFilter(OpNotEqual, 0)},
 					separators: []string{" "},
 				},
 			),
@@ -2103,7 +2103,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpGreater, -3)},
+					elements:   []SecondStageElement{newMetricsFilter(OpGreater, -3)},
 					separators: []string{" "},
 				},
 			),
@@ -2115,7 +2115,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpGreater, -2.5)},
+					elements:   []SecondStageElement{newMetricsFilter(OpGreater, -2.5)},
 					separators: []string{" "},
 				},
 			),
@@ -2127,7 +2127,7 @@ func TestMetricsFilter(t *testing.T) {
 				newPipeline(newSpansetFilter(NewStaticBool(true))),
 				newMetricsAggregate(metricsAggregateRate, nil),
 				ChainedSecondStage{
-					elements:   []secondStageElement{newMetricsFilter(OpGreater, 10)},
+					elements:   []SecondStageElement{newMetricsFilter(OpGreater, 10)},
 					separators: []string{" "},
 				},
 			).withHints(newHints([]*Hint{

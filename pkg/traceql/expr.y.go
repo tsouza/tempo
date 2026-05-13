@@ -31,7 +31,7 @@ type yySymType struct {
 	scalarPipeline                 Pipeline
 	aggregate                      Aggregate
 	metricsAggregation             FirstStageElement
-	metricsSecondStage             secondStageElement
+	metricsSecondStage             SecondStageElement
 	metricsSecondStagePipeline     ChainedSecondStage
 
 	fieldExpression      FieldExpression

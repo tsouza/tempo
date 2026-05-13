@@ -1538,7 +1538,7 @@ func (e *MetricsEvaluator) sampleExemplar(id []byte) bool {
 type MetricsFrontendEvaluator struct {
 	mtx                sync.Mutex
 	metricsPipeline    FirstStageElement
-	metricsSecondStage secondStageElement
+	metricsSecondStage SecondStageElement
 }
 
 func (m *MetricsFrontendEvaluator) ObserveSeries(in []*tempopb.TimeSeries) {
