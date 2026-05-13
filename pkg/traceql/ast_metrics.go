@@ -63,6 +63,14 @@ func newMetricsAggregateQuantileOverTime(attr Attribute, qs []float64, by []Attr
 	}
 }
 
+// Op returns the MetricsAggregateOp (rate / count_over_time / *_over_time /
+// quantile_over_time / histogram_over_time) for this aggregate. Added for
+// github.com/tsouza/cerberus to discriminate aggregation flavors without
+// going through reflect.
+func (a *MetricsAggregate) Op() MetricsAggregateOp {
+	return a.op
+}
+
 func (a *MetricsAggregate) extractConditions(request *FetchSpansRequest) {
 	// For metrics aggregators based on a span attribute we have to include it
 	includeAttribute := a.attr != (Attribute{}) && !request.HasAttribute(a.attr)
