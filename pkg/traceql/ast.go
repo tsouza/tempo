@@ -285,6 +285,16 @@ func newSelectOperation(exprs []Attribute) SelectOperation {
 	}
 }
 
+// Attrs returns the projected attribute list of `| select(.a, .b, ...)`.
+// Added for github.com/tsouza/cerberus, which previously read this field
+// via reflect.Value.FieldByName.
+//
+// The returned slice is the SelectOperation's internal slice; callers must
+// not mutate it.
+func (s SelectOperation) Attrs() []Attribute {
+	return s.attrs
+}
+
 // **********************
 // Scalars
 // **********************
