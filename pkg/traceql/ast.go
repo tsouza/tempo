@@ -32,7 +32,7 @@ type typedExpression interface {
 
 type RootExpr struct {
 	Pipeline           Pipeline
-	MetricsPipeline    firstStageElement
+	MetricsPipeline    FirstStageElement
 	MetricsSecondStage secondStageElement
 	Hints              *Hints
 	OptimizationCount  int
@@ -84,7 +84,7 @@ func newRootExpr(e PipelineElement) *RootExpr {
 	}
 }
 
-func newRootExprWithMetrics(e PipelineElement, m firstStageElement) *RootExpr {
+func newRootExprWithMetrics(e PipelineElement, m FirstStageElement) *RootExpr {
 	p, ok := e.(Pipeline)
 	if !ok {
 		p = newPipeline(e)
@@ -96,7 +96,7 @@ func newRootExprWithMetrics(e PipelineElement, m firstStageElement) *RootExpr {
 	}
 }
 
-func newRootExprWithMetricsTwoStage(e PipelineElement, m1 firstStageElement, m2 secondStageElement) *RootExpr {
+func newRootExprWithMetricsTwoStage(e PipelineElement, m1 FirstStageElement, m2 secondStageElement) *RootExpr {
 	p, ok := e.(Pipeline)
 	if !ok {
 		p = newPipeline(e)

@@ -30,7 +30,7 @@ import (
     wrappedScalarPipeline Pipeline
     scalarPipeline Pipeline
     aggregate Aggregate
-    metricsAggregation firstStageElement
+    metricsAggregation FirstStageElement
     metricsSecondStage secondStageElement
     metricsSecondStagePipeline ChainedSecondStage
 

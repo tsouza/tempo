@@ -9,7 +9,7 @@ import (
 	"github.com/grafana/tempo/pkg/tempopb"
 )
 
-type firstStageElement interface {
+type FirstStageElement interface {
 	Element
 	extractConditions(request *FetchSpansRequest)
 	init(req *tempopb.QueryRangeRequest, mode AggregateMode)
@@ -342,7 +342,7 @@ func (a *MetricsAggregate) validate() error {
 	return nil
 }
 
-var _ firstStageElement = (*MetricsAggregate)(nil)
+var _ FirstStageElement = (*MetricsAggregate)(nil)
 
 // secondStageElement represents operations that are performed
 // in the second stage metrics pipeline, such as topK/bottomK, etc.

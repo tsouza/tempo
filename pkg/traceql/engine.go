@@ -28,7 +28,7 @@ func NewEngine() *Engine {
 }
 
 // Compile parses and compiles a TraceQL query. Options specific to metrics queries are ignored.
-func Compile(query string, opts ...CompileOption) (*RootExpr, SpansetFilterFunc, firstStageElement, secondStageElement, *FetchSpansRequest, error) {
+func Compile(query string, opts ...CompileOption) (*RootExpr, SpansetFilterFunc, FirstStageElement, secondStageElement, *FetchSpansRequest, error) {
 	expr, err := Parse(query, opts...)
 	if err != nil {
 		return nil, nil, nil, nil, nil, err

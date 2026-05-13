@@ -1240,7 +1240,7 @@ type MetricsEvaluator struct {
 	exemplarMap                     map[string]struct{}
 	timeOverlapCutoff               float64
 	storageReq                      *FetchSpansRequest
-	metricsPipeline                 firstStageElement
+	metricsPipeline                 FirstStageElement
 	spansTotal, spansDeduped, bytes uint64
 	mtx                             sync.Mutex
 }
@@ -1537,7 +1537,7 @@ func (e *MetricsEvaluator) sampleExemplar(id []byte) bool {
 // of the pipeline.  i.e. This evaluator is for the query-frontend.
 type MetricsFrontendEvaluator struct {
 	mtx                sync.Mutex
-	metricsPipeline    firstStageElement
+	metricsPipeline    FirstStageElement
 	metricsSecondStage secondStageElement
 }
 

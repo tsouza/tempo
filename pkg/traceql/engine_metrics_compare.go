@@ -343,7 +343,7 @@ func (m *MetricsCompare) String() string {
 	return "compare(" + m.f.String() + "}"
 }
 
-var _ firstStageElement = (*MetricsCompare)(nil)
+var _ FirstStageElement = (*MetricsCompare)(nil)
 
 // BaselineAggregator is a special series combiner for the compare() function.
 // It resplits job-level results into baseline and selection buffers, and if

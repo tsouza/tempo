@@ -23,7 +23,7 @@ type averageOverTimeAggregator struct {
 	mode       AggregateMode
 }
 
-var _ firstStageElement = (*averageOverTimeAggregator)(nil)
+var _ FirstStageElement = (*averageOverTimeAggregator)(nil)
 
 func newAverageOverTimeMetricsAggregator(attr Attribute, by []Attribute) *averageOverTimeAggregator {
 	return &averageOverTimeAggregator{
