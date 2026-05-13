@@ -12,6 +12,20 @@ const (
 	aggregateAvg
 )
 
+// Exported aliases for AggregateOp constants.
+//
+// These let external consumers (e.g. github.com/tsouza/cerberus) match on
+// a typed constant rather than relying on the unexported iota order or
+// the String() representation. The underlying constants remain unexported
+// to keep the patch minimally invasive to upstream internals.
+const (
+	AggregateCount = aggregateCount
+	AggregateMax   = aggregateMax
+	AggregateMin   = aggregateMin
+	AggregateSum   = aggregateSum
+	AggregateAvg   = aggregateAvg
+)
+
 func (a AggregateOp) String() string {
 	switch a {
 	case aggregateCount:
