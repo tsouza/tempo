@@ -81,6 +81,16 @@ func (a *MetricsAggregate) Attribute() Attribute {
 	return a.attr
 }
 
+// GroupBy returns the `by (...)` group-by attribute list. Added for
+// github.com/tsouza/cerberus, which needs the list to emit
+// ClickHouse GROUP BY clauses when lowering TraceQL metrics queries.
+//
+// The returned slice is the MetricsAggregate's internal slice; callers
+// must not mutate it.
+func (a *MetricsAggregate) GroupBy() []Attribute {
+	return a.by
+}
+
 func (a *MetricsAggregate) extractConditions(request *FetchSpansRequest) {
 	// For metrics aggregators based on a span attribute we have to include it
 	includeAttribute := a.attr != (Attribute{}) && !request.HasAttribute(a.attr)
