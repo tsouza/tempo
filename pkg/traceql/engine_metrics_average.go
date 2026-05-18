@@ -25,6 +25,13 @@ type averageOverTimeAggregator struct {
 
 var _ FirstStageElement = (*averageOverTimeAggregator)(nil)
 
+// AverageOverTimeAggregator is the exported type alias for the unexported
+// averageOverTimeAggregator struct. This allows external packages
+// (github.com/tsouza/cerberus) to type-assert on the FirstStageElement
+// returned by the TraceQL parser for | avg_over_time(attr) queries
+// without resorting to reflect/unsafe.
+type AverageOverTimeAggregator = averageOverTimeAggregator
+
 func newAverageOverTimeMetricsAggregator(attr Attribute, by []Attribute) *averageOverTimeAggregator {
 	return &averageOverTimeAggregator{
 		attr: attr,
