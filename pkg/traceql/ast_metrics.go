@@ -461,6 +461,13 @@ func (m *TopKBottomK) process(input SeriesSet) SeriesSet {
 
 var _ SecondStageElement = (*TopKBottomK)(nil)
 
+// Op returns the TopK / BottomK operator. Added for github.com/tsouza/cerberus,
+// which discriminates second-stage variants in its chsql emitter.
+func (m *TopKBottomK) Op() SecondStageOp { return m.op }
+
+// Limit returns the K value for topk / bottomk. Added for github.com/tsouza/cerberus.
+func (m *TopKBottomK) Limit() int { return m.limit }
+
 // MetricsFilter implements second stage comparison filtering on metrics results.
 // It filters data points that don't match the comparison condition, setting them to NaN.
 // Series with all NaN values after filtering are removed.
@@ -553,6 +560,13 @@ func (m *MetricsFilter) compare(v float64) bool {
 
 var _ SecondStageElement = (*MetricsFilter)(nil)
 
+// Op returns the threshold comparison operator (>, <, >=, <=, ==, !=).
+// Added for github.com/tsouza/cerberus.
+func (m *MetricsFilter) Op() Operator { return m.op }
+
+// Value returns the threshold scalar. Added for github.com/tsouza/cerberus.
+func (m *MetricsFilter) Value() float64 { return m.value }
+
 // ChainedSecondStage chains multiple second stage elements together.
 // Elements are processed in order, each receiving the output of the previous.
 // Example: {status=error} | rate() | topk(5) > 10
@@ -598,3 +612,12 @@ func (c ChainedSecondStage) process(input SeriesSet) SeriesSet {
 }
 
 var _ SecondStageElement = ChainedSecondStage{}
+
+// Elements returns the chained second-stage elements in pipeline order.
+// Added for github.com/tsouza/cerberus, which lowers each element to its
+// own chsql wrap.
+func (c ChainedSecondStage) Elements() []SecondStageElement { return c.elements }
+
+// Separators returns the pipeline separators between elements (one per
+// element). Added for github.com/tsouza/cerberus.
+func (c ChainedSecondStage) Separators() []string { return c.separators }
