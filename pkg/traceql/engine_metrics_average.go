@@ -32,6 +32,20 @@ func newAverageOverTimeMetricsAggregator(attr Attribute, by []Attribute) *averag
 	}
 }
 
+// Attribute returns the operand attribute of | avg_over_time(attr). Added
+// for github.com/tsouza/cerberus to lower avg_over_time into ClickHouse SQL
+// without reaching for reflect/unsafe on the unexported struct fields.
+func (a *averageOverTimeAggregator) Attribute() Attribute {
+	return a.attr
+}
+
+// GroupBy returns the by(...) group-by attribute list. Added for
+// github.com/tsouza/cerberus to emit ClickHouse GROUP BY clauses when
+// lowering TraceQL metrics queries.
+func (a *averageOverTimeAggregator) GroupBy() []Attribute {
+	return a.by
+}
+
 func (a *averageOverTimeAggregator) init(q *tempopb.QueryRangeRequest, mode AggregateMode) {
 	intervalMapper := NewIntervalMapperFromReq(q)
 
