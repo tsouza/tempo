@@ -345,6 +345,35 @@ func (m *MetricsCompare) String() string {
 
 var _ FirstStageElement = (*MetricsCompare)(nil)
 
+// Filter returns the selection spanset filter — the `{...}` argument of
+// `compare({...}, topN[, start, end])`. Spans matching this filter (and,
+// when Start/End are set, falling inside that unix-nanosecond window)
+// form the "selection" cohort; all other spans form the "baseline".
+// Added for github.com/tsouza/cerberus, which lowers the filter
+// expression into its ClickHouse plan IR.
+func (m *MetricsCompare) Filter() *SpansetFilter {
+	return m.f
+}
+
+// TopN returns the per-attribute series cap — the second argument of
+// `compare(...)`, defaulting to 10 when the query omits it. Added for
+// github.com/tsouza/cerberus.
+func (m *MetricsCompare) TopN() int {
+	return m.topN
+}
+
+// Start returns the optional selection-window start (unix nanoseconds;
+// 0 = no timestamp filtering). Added for github.com/tsouza/cerberus.
+func (m *MetricsCompare) Start() int {
+	return m.start
+}
+
+// End returns the optional selection-window end (unix nanoseconds;
+// 0 = no timestamp filtering). Added for github.com/tsouza/cerberus.
+func (m *MetricsCompare) End() int {
+	return m.end
+}
+
 // BaselineAggregator is a special series combiner for the compare() function.
 // It resplits job-level results into baseline and selection buffers, and if
 // an attribute reached max cardinality at the job-level, it will be marked
