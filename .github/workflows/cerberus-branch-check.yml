@@ -1,9 +1,10 @@
 name: cerberus-branch-check
 
-# Cerberus consumes a narrow subtree of grafana/tempo (pkg/traceql plus six
-# accessor methods carried in this branch). This workflow runs on every push
-# to the long-lived `cerberus-accessors` branch and confirms the subtree
-# still builds + tests pass after a rebase.
+# Cerberus consumes a narrow subtree of grafana/tempo: pkg/traceql plus the
+# accessor methods carried in this branch, and tempodb/encoding/vparquet4 for
+# its traceql.Span implementation (vparquet4.NewSpan). This workflow runs on
+# every push to the long-lived `cerberus-accessors` branch and confirms the
+# subtree still builds + tests pass after a rebase.
 #
 # The rest of the tempo tree is irrelevant to cerberus; we deliberately do
 # not run the full upstream test matrix.
@@ -28,7 +29,7 @@ jobs:
           cache: true
       - name: Build cerberus subtree
         run: |
-          go build ./pkg/traceql/...
+          go build ./pkg/traceql/... ./tempodb/encoding/vparquet4/...
       - name: Test cerberus subtree
         run: |
-          go test -count=1 ./pkg/traceql/...
+          go test -count=1 ./pkg/traceql/... ./tempodb/encoding/vparquet4/...
